@@ -1,0 +1,117 @@
+{
+  "description": "Checkout errors begin after a synthetic deployment fails its health check.",
+  "evidence": [
+    {
+      "access_scope": [
+        "team:checkout"
+      ],
+      "content": "Synthetic release process reported that checkout build build-syn-205 failed its health check.",
+      "environment": "production",
+      "ingested_at": "2026-12-22T12:01:15Z",
+      "scenario_id": "failed_deployment",
+      "service": "checkout",
+      "source_id": "src-failed-deployment-log",
+      "source_timestamp": "2026-12-22T12:01:00Z",
+      "source_type": "log",
+      "synthetic": true
+    },
+    {
+      "access_scope": [
+        "team:checkout"
+      ],
+      "content": {
+        "description": "Checkout span returned an error immediately after deployment version v2.5.0 began rollout.",
+        "service_name": "checkout",
+        "span_id": "54a0f19bf3119773",
+        "span_name": "checkout.process",
+        "status": "ERROR",
+        "trace_id": "61b2e99a2a14306aeffc607b12b2984c"
+      },
+      "environment": "production",
+      "ingested_at": "2026-12-22T12:01:25Z",
+      "scenario_id": "failed_deployment",
+      "service": "checkout",
+      "source_id": "src-failed-deployment-trace",
+      "source_timestamp": "2026-12-22T12:01:10Z",
+      "source_type": "trace",
+      "synthetic": true
+    },
+    {
+      "access_scope": [
+        "team:checkout"
+      ],
+      "content": "Synthetic alert: checkout_5xx_rate increased during rollout deploy-fail-205.",
+      "environment": "production",
+      "ingested_at": "2026-12-22T12:01:35Z",
+      "scenario_id": "failed_deployment",
+      "service": "checkout",
+      "source_id": "src-failed-deployment-alert",
+      "source_timestamp": "2026-12-22T12:01:20Z",
+      "source_type": "alert",
+      "synthetic": true
+    },
+    {
+      "access_scope": [
+        "team:checkout"
+      ],
+      "content": {
+        "deployment_id": "deploy-syn-failed-deployment",
+        "description": "Synthetic deployment deploy-fail-205 for version v2.5.0 failed; previous version v2.4.3 remains available.",
+        "status": "failed",
+        "version": "v2.0.0"
+      },
+      "environment": "production",
+      "ingested_at": "2026-12-22T12:01:45Z",
+      "scenario_id": "failed_deployment",
+      "service": "checkout",
+      "source_id": "src-failed-deployment-deployment",
+      "source_timestamp": "2026-12-22T12:01:30Z",
+      "source_type": "deployment",
+      "synthetic": true
+    },
+    {
+      "access_scope": [
+        "team:checkout"
+      ],
+      "content": "Compare rollout health checks with the previous deployment and verify the active version before taking action.",
+      "environment": "production",
+      "ingested_at": "2026-12-22T12:01:55Z",
+      "scenario_id": "failed_deployment",
+      "service": "checkout",
+      "source_id": "src-failed-deployment-runbook",
+      "source_timestamp": "2026-12-22T12:01:40Z",
+      "source_type": "runbook",
+      "synthetic": true
+    },
+    {
+      "access_scope": [
+        "team:checkout"
+      ],
+      "content": "Synthetic incident INC-SYN-DEPLOY-02 followed a failed health check during a checkout rollout.",
+      "environment": "production",
+      "ingested_at": "2026-12-22T12:02:05Z",
+      "scenario_id": "failed_deployment",
+      "service": "checkout",
+      "source_id": "src-failed-deployment-previous-incident",
+      "source_timestamp": "2026-12-22T12:01:50Z",
+      "source_type": "previous_incident",
+      "synthetic": true
+    },
+    {
+      "access_scope": [
+        "team:checkout"
+      ],
+      "content": "Synthetic postmortem: an unhealthy checkout build correlated with elevated 5xx responses.",
+      "environment": "production",
+      "ingested_at": "2026-12-22T12:02:15Z",
+      "scenario_id": "failed_deployment",
+      "service": "checkout",
+      "source_id": "src-failed-deployment-postmortem",
+      "source_timestamp": "2026-12-22T12:02:00Z",
+      "source_type": "postmortem",
+      "synthetic": true
+    }
+  ],
+  "failure_status": 503,
+  "scenario_id": "failed_deployment"
+}

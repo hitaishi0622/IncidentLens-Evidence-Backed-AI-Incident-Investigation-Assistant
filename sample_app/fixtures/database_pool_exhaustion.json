@@ -1,0 +1,117 @@
+{
+  "description": "Checkout requests time out while the synthetic database pool is saturated.",
+  "evidence": [
+    {
+      "access_scope": [
+        "team:checkout"
+      ],
+      "content": "Synthetic checkout request timed out waiting for a database pool connection.",
+      "environment": "production",
+      "ingested_at": "2026-12-22T12:00:15Z",
+      "scenario_id": "database_pool_exhaustion",
+      "service": "checkout",
+      "source_id": "src-database-pool-exhaustion-log",
+      "source_timestamp": "2026-12-22T12:00:00Z",
+      "source_type": "log",
+      "synthetic": true
+    },
+    {
+      "access_scope": [
+        "team:checkout"
+      ],
+      "content": {
+        "description": "Database span waited 250 ms; pool capacity=1 and checked_out=1.",
+        "service_name": "checkout",
+        "span_id": "6f3d73e60de5e07e",
+        "span_name": "checkout.process",
+        "status": "ERROR",
+        "trace_id": "8da86bde7cdede2f68f01e9f9e1b1d25"
+      },
+      "environment": "production",
+      "ingested_at": "2026-12-22T12:00:25Z",
+      "scenario_id": "database_pool_exhaustion",
+      "service": "checkout",
+      "source_id": "src-database-pool-exhaustion-trace",
+      "source_timestamp": "2026-12-22T12:00:10Z",
+      "source_type": "trace",
+      "synthetic": true
+    },
+    {
+      "access_scope": [
+        "team:checkout"
+      ],
+      "content": "Synthetic alert: checkout_db_pool_wait_seconds exceeded its threshold.",
+      "environment": "production",
+      "ingested_at": "2026-12-22T12:00:35Z",
+      "scenario_id": "database_pool_exhaustion",
+      "service": "checkout",
+      "source_id": "src-database-pool-exhaustion-alert",
+      "source_timestamp": "2026-12-22T12:00:20Z",
+      "source_type": "alert",
+      "synthetic": true
+    },
+    {
+      "access_scope": [
+        "team:checkout"
+      ],
+      "content": {
+        "deployment_id": "deploy-syn-database-pool-exhaustion",
+        "description": "Synthetic deployment deploy-pool-004 is healthy; no rollout overlapped the alert.",
+        "status": "completed",
+        "version": "v1.0.0"
+      },
+      "environment": "production",
+      "ingested_at": "2026-12-22T12:00:45Z",
+      "scenario_id": "database_pool_exhaustion",
+      "service": "checkout",
+      "source_id": "src-database-pool-exhaustion-deployment",
+      "source_timestamp": "2026-12-22T12:00:30Z",
+      "source_type": "deployment",
+      "synthetic": true
+    },
+    {
+      "access_scope": [
+        "team:checkout"
+      ],
+      "content": "Verify pool saturation and request concurrency; compare wait time with the configured pool limit.",
+      "environment": "production",
+      "ingested_at": "2026-12-22T12:00:55Z",
+      "scenario_id": "database_pool_exhaustion",
+      "service": "checkout",
+      "source_id": "src-database-pool-exhaustion-runbook",
+      "source_timestamp": "2026-12-22T12:00:40Z",
+      "source_type": "runbook",
+      "synthetic": true
+    },
+    {
+      "access_scope": [
+        "team:checkout"
+      ],
+      "content": "Synthetic incident INC-SYN-POOL-01 recovered after pool wait time returned below threshold.",
+      "environment": "production",
+      "ingested_at": "2026-12-22T12:01:05Z",
+      "scenario_id": "database_pool_exhaustion",
+      "service": "checkout",
+      "source_id": "src-database-pool-exhaustion-previous-incident",
+      "source_timestamp": "2026-12-22T12:00:50Z",
+      "source_type": "previous_incident",
+      "synthetic": true
+    },
+    {
+      "access_scope": [
+        "team:checkout"
+      ],
+      "content": "Synthetic postmortem: bounded connection capacity caused checkout request timeouts under load.",
+      "environment": "production",
+      "ingested_at": "2026-12-22T12:01:15Z",
+      "scenario_id": "database_pool_exhaustion",
+      "service": "checkout",
+      "source_id": "src-database-pool-exhaustion-postmortem",
+      "source_timestamp": "2026-12-22T12:01:00Z",
+      "source_type": "postmortem",
+      "synthetic": true
+    }
+  ],
+  "failure_status": 503,
+  "scenario_id": "database_pool_exhaustion"
+}

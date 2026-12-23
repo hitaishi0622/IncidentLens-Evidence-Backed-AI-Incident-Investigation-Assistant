@@ -1,0 +1,117 @@
+{
+  "description": "Checkout latency rises while the synthetic payments dependency responds slowly.",
+  "evidence": [
+    {
+      "access_scope": [
+        "team:checkout"
+      ],
+      "content": "Synthetic checkout request completed slowly; payments dependency duration was 180 ms.",
+      "environment": "production",
+      "ingested_at": "2026-12-22T12:02:15Z",
+      "scenario_id": "dependency_latency",
+      "service": "checkout",
+      "source_id": "src-dependency-latency-log",
+      "source_timestamp": "2026-12-22T12:02:00Z",
+      "source_type": "log",
+      "synthetic": true
+    },
+    {
+      "access_scope": [
+        "team:checkout"
+      ],
+      "content": {
+        "description": "Payments client span consumed 180 ms of a 200 ms checkout trace.",
+        "service_name": "checkout",
+        "span_id": "85e0c141937c128a",
+        "span_name": "checkout.process",
+        "status": "OK",
+        "trace_id": "74c97d7b99fd97cc0ecff59685be7f95"
+      },
+      "environment": "production",
+      "ingested_at": "2026-12-22T12:02:25Z",
+      "scenario_id": "dependency_latency",
+      "service": "checkout",
+      "source_id": "src-dependency-latency-trace",
+      "source_timestamp": "2026-12-22T12:02:10Z",
+      "source_type": "trace",
+      "synthetic": true
+    },
+    {
+      "access_scope": [
+        "team:checkout"
+      ],
+      "content": "Synthetic alert: checkout_p95_latency exceeded its threshold while payments latency increased.",
+      "environment": "production",
+      "ingested_at": "2026-12-22T12:02:35Z",
+      "scenario_id": "dependency_latency",
+      "service": "checkout",
+      "source_id": "src-dependency-latency-alert",
+      "source_timestamp": "2026-12-22T12:02:20Z",
+      "source_type": "alert",
+      "synthetic": true
+    },
+    {
+      "access_scope": [
+        "team:checkout"
+      ],
+      "content": {
+        "deployment_id": "deploy-syn-dependency-latency",
+        "description": "Synthetic deployment deploy-pay-006 completed before the latency window; no failed rollout recorded.",
+        "status": "completed",
+        "version": "v3.0.0"
+      },
+      "environment": "production",
+      "ingested_at": "2026-12-22T12:02:45Z",
+      "scenario_id": "dependency_latency",
+      "service": "checkout",
+      "source_id": "src-dependency-latency-deployment",
+      "source_timestamp": "2026-12-22T12:02:30Z",
+      "source_type": "deployment",
+      "synthetic": true
+    },
+    {
+      "access_scope": [
+        "team:checkout"
+      ],
+      "content": "Compare dependency span duration with the checkout latency budget and check for correlated service signals.",
+      "environment": "production",
+      "ingested_at": "2026-12-22T12:02:55Z",
+      "scenario_id": "dependency_latency",
+      "service": "checkout",
+      "source_id": "src-dependency-latency-runbook",
+      "source_timestamp": "2026-12-22T12:02:40Z",
+      "source_type": "runbook",
+      "synthetic": true
+    },
+    {
+      "access_scope": [
+        "team:checkout"
+      ],
+      "content": "Synthetic incident INC-SYN-LATENCY-03 showed checkout latency tracking the payments dependency.",
+      "environment": "production",
+      "ingested_at": "2026-12-22T12:03:05Z",
+      "scenario_id": "dependency_latency",
+      "service": "checkout",
+      "source_id": "src-dependency-latency-previous-incident",
+      "source_timestamp": "2026-12-22T12:02:50Z",
+      "source_type": "previous_incident",
+      "synthetic": true
+    },
+    {
+      "access_scope": [
+        "team:checkout"
+      ],
+      "content": "Synthetic postmortem: elevated dependency response time consumed most of the checkout request budget.",
+      "environment": "production",
+      "ingested_at": "2026-12-22T12:03:15Z",
+      "scenario_id": "dependency_latency",
+      "service": "checkout",
+      "source_id": "src-dependency-latency-postmortem",
+      "source_timestamp": "2026-12-22T12:03:00Z",
+      "source_type": "postmortem",
+      "synthetic": true
+    }
+  ],
+  "failure_status": 200,
+  "scenario_id": "dependency_latency"
+}

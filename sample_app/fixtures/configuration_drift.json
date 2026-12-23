@@ -1,0 +1,117 @@
+{
+  "description": "Checkout is degraded because runtime configuration differs from the approved revision.",
+  "evidence": [
+    {
+      "access_scope": [
+        "team:checkout"
+      ],
+      "content": "Synthetic configuration check found checkout runtime revision cfg-syn-18; expected cfg-syn-17.",
+      "environment": "production",
+      "ingested_at": "2026-12-22T12:03:15Z",
+      "scenario_id": "configuration_drift",
+      "service": "checkout",
+      "source_id": "src-configuration-drift-log",
+      "source_timestamp": "2026-12-22T12:03:00Z",
+      "source_type": "log",
+      "synthetic": true
+    },
+    {
+      "access_scope": [
+        "team:checkout"
+      ],
+      "content": {
+        "description": "Checkout span used a timeout attribute that differs from the approved synthetic configuration.",
+        "service_name": "checkout",
+        "span_id": "5cebaa6c54ce8c24",
+        "span_name": "checkout.process",
+        "status": "ERROR",
+        "trace_id": "4578399d027c53462e004559b6337a05"
+      },
+      "environment": "production",
+      "ingested_at": "2026-12-22T12:03:25Z",
+      "scenario_id": "configuration_drift",
+      "service": "checkout",
+      "source_id": "src-configuration-drift-trace",
+      "source_timestamp": "2026-12-22T12:03:10Z",
+      "source_type": "trace",
+      "synthetic": true
+    },
+    {
+      "access_scope": [
+        "team:checkout"
+      ],
+      "content": "Synthetic alert: checkout_config_revision_mismatch detected in production fixture data.",
+      "environment": "production",
+      "ingested_at": "2026-12-22T12:03:35Z",
+      "scenario_id": "configuration_drift",
+      "service": "checkout",
+      "source_id": "src-configuration-drift-alert",
+      "source_timestamp": "2026-12-22T12:03:20Z",
+      "source_type": "alert",
+      "synthetic": true
+    },
+    {
+      "access_scope": [
+        "team:checkout"
+      ],
+      "content": {
+        "deployment_id": "deploy-syn-configuration-drift",
+        "description": "Synthetic deployment deploy-config-018 did not include the expected configuration revision.",
+        "status": "completed",
+        "version": "v4.0.0"
+      },
+      "environment": "production",
+      "ingested_at": "2026-12-22T12:03:45Z",
+      "scenario_id": "configuration_drift",
+      "service": "checkout",
+      "source_id": "src-configuration-drift-deployment",
+      "source_timestamp": "2026-12-22T12:03:30Z",
+      "source_type": "deployment",
+      "synthetic": true
+    },
+    {
+      "access_scope": [
+        "team:checkout"
+      ],
+      "content": "Compare the active configuration revision with the approved revision and identify the source of the difference.",
+      "environment": "production",
+      "ingested_at": "2026-12-22T12:03:55Z",
+      "scenario_id": "configuration_drift",
+      "service": "checkout",
+      "source_id": "src-configuration-drift-runbook",
+      "source_timestamp": "2026-12-22T12:03:40Z",
+      "source_type": "runbook",
+      "synthetic": true
+    },
+    {
+      "access_scope": [
+        "team:checkout"
+      ],
+      "content": "Synthetic incident INC-SYN-CONFIG-04 involved a checkout configuration revision mismatch.",
+      "environment": "production",
+      "ingested_at": "2026-12-22T12:04:05Z",
+      "scenario_id": "configuration_drift",
+      "service": "checkout",
+      "source_id": "src-configuration-drift-previous-incident",
+      "source_timestamp": "2026-12-22T12:03:50Z",
+      "source_type": "previous_incident",
+      "synthetic": true
+    },
+    {
+      "access_scope": [
+        "team:checkout"
+      ],
+      "content": "Synthetic postmortem: configuration drift left checkout with an inconsistent request timeout.",
+      "environment": "production",
+      "ingested_at": "2026-12-22T12:04:15Z",
+      "scenario_id": "configuration_drift",
+      "service": "checkout",
+      "source_id": "src-configuration-drift-postmortem",
+      "source_timestamp": "2026-12-22T12:04:00Z",
+      "source_type": "postmortem",
+      "synthetic": true
+    }
+  ],
+  "failure_status": 503,
+  "scenario_id": "configuration_drift"
+}
