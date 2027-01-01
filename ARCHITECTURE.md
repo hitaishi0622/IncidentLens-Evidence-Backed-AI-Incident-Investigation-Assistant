@@ -158,6 +158,13 @@ Recommended default process:
 
 Retrieval must never return a chunk from a disallowed source or outside the requested tenant, team, environment, or time range.
 
+The implementation currently uses PostgreSQL full-text search and pgvector
+cosine similarity. Candidates are deduplicated and fused with reciprocal rank
+fusion, then ranked by relevance, incident freshness, and source authority.
+The top 10 candidates are returned. Strict server-side service, environment,
+incident-window, source-type, and access-scope filters apply before ranking.
+Rejected candidates and retrieval scores are preserved in `retrieval_runs`.
+
 ### 3.5 Grounded Synthesis Service
 
 Bedrock is used for synthesis, not as the authority for factual recall. The model receives:

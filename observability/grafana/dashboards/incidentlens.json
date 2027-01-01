@@ -1,0 +1,52 @@
+{
+  "title": "IncidentLens",
+  "schemaVersion": 39,
+  "version": 1,
+  "panels": [
+    {
+      "title": "HTTP Request Rate",
+      "type": "timeseries",
+      "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8},
+      "targets": [{"expr": "sum(rate(incidentlens_http_requests_total[5m]))"}]
+    },
+    {
+      "title": "HTTP p95 Latency",
+      "type": "timeseries",
+      "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8},
+      "targets": [{"expr": "histogram_quantile(0.95, sum(rate(incidentlens_http_request_duration_seconds_bucket[5m])) by (le))"}]
+    },
+    {
+      "title": "Investigation Outcomes",
+      "type": "bargauge",
+      "gridPos": {"x": 0, "y": 8, "w": 8, "h": 8},
+      "targets": [{"expr": "sum by (status) (incidentlens_investigations_total)"}]
+    },
+    {
+      "title": "Retrieval Latency p95",
+      "type": "timeseries",
+      "gridPos": {"x": 8, "y": 8, "w": 8, "h": 8},
+      "targets": [{"expr": "histogram_quantile(0.95, sum(rate(incidentlens_retrieval_duration_seconds_bucket[5m])) by (le))"}]
+    },
+    {
+      "title": "Abstentions",
+      "type": "stat",
+      "gridPos": {"x": 16, "y": 8, "w": 8, "h": 8},
+      "targets": [{"expr": "sum(incidentlens_abstentions_total)"}]
+    },
+    {
+      "title": "Database and Provider Readiness",
+      "type": "stat",
+      "gridPos": {"x": 0, "y": 16, "w": 12, "h": 8},
+      "targets": [
+        {"expr": "incidentlens_database_ready"},
+        {"expr": "incidentlens_provider_ready"}
+      ]
+    },
+    {
+      "title": "Bedrock Outcomes",
+      "type": "bargauge",
+      "gridPos": {"x": 12, "y": 16, "w": 12, "h": 8},
+      "targets": [{"expr": "sum by (outcome) (incidentlens_bedrock_requests_total)"}]
+    }
+  ]
+}

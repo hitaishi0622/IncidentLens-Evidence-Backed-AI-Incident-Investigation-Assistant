@@ -16,17 +16,24 @@ jobs:
           cache: pip
       - name: Install dependencies
         run: python -m pip install -e ".[test]"
-      - name: Run tests
-        run: pytest
+      - name: Run unit and security tests
+        run: python -m pytest --ignore=tests/test_ingestion_postgres.py
+      - name: Validate evaluation tooling (not measured performance)
+        run: python -m evaluation.evaluator
       - name: Set up Terraform
         uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: 1.10.5
       - name: Validate Terraform
         run: |
-          terraform -chdir=infra/terraform fmt -check
+          terraform -chdir=infra/terraform fmt -check -recursive
           terraform -chdir=infra/terraform init -backend=false -input=false
           terraform -chdir=infra/terraform validate
+          terraform -chdir=infra/terraform test
+      - name: Render Kubernetes demo manifests
+        run: |
+          kubectl kustomize infra/kubernetes/kind > /dev/null
+          kubectl kustomize infra/kubernetes/eks > /dev/null
       - name: Validate Docker Compose
         run: docker compose config
       - name: Start local stack
@@ -59,7 +66,7 @@ jobs:
           test "$status" = "503"
       - name: Run PostgreSQL ingestion integration tests
         env:
-          INTEGRATION_DATABASE_URL: postgresql+psycopg://incidentlens:incidentlens@localhost:5432/incidentlens
+          INTEGRATION_DATABASE_URL: postgresql+psycopg://incidentlens:incidentlens@127.0.0.1:55432/incidentlens
         run: python -m pytest tests/test_ingestion_postgres.py
       - name: Stop and restart local stack
         run: |

@@ -8,6 +8,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 COPY pyproject.toml .
 COPY app ./app
 COPY sample_app ./sample_app
+COPY evaluation ./evaluation
 COPY infra/postgres/init.sql ./infra/postgres/init.sql
 RUN pip install --no-cache-dir -e ".[test]"
 

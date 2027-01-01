@@ -15,4 +15,9 @@ evaluation/results/
 *.log
 *.egg-info/
 .terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.tfplan
 

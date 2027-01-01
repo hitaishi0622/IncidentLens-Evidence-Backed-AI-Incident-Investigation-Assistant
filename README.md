@@ -4,6 +4,12 @@ IncidentLens is an evidence-backed incident investigation MVP. Phases 0–3 prov
 a reproducible local baseline, validated versioned API contracts, repeatable
 synthetic incident scenarios, redacted and access-scoped evidence ingestion,
 PostgreSQL/pgvector indexing, mock synthesis, cost controls, and CI.
+Phase 4 adds strict hybrid keyword and vector retrieval with reciprocal-rank
+fusion, incident-filter enforcement, freshness and source-authority ranking,
+filtered-candidate audit data, and retrieval-run persistence.
+Phase 5 adds strict synthesis JSON validation, mock and Bedrock provider adapters,
+retrieved-chunk citation validation, stale-evidence rejection, unsupported-claim
+abstention, and explicit contradictory-evidence handling.
 
 ## Prerequisites
 
@@ -59,21 +65,19 @@ python -m pip install -e ".[test]"
 pytest
 ```
 
-The PostgreSQL integration tests are skipped unless `INTEGRATION_DATABASE_URL`
-is set. To run them with Docker Desktop running, start the Compose database and
-use its local development credentials:
+When Docker Desktop is running, the PostgreSQL integration tests automatically
+start and stop the Compose `postgres` service. Run them directly with:
 
 ```powershell
-docker compose up -d postgres
-$env:INTEGRATION_DATABASE_URL = "postgresql+psycopg://incidentlens:incidentlens@localhost:5432/incidentlens"
 python -m pytest tests\test_ingestion_postgres.py -q
-Remove-Item Env:\INTEGRATION_DATABASE_URL
 ```
 
-The database must already have the `vector` extension and the test user must be
-able to create schemas. Each test creates and removes its own uniquely named
-schema; use a dedicated test database, not production. Keep the Compose volume
-if it contains data you need.
+Set `INTEGRATION_DATABASE_URL` only when testing against an existing PostgreSQL
+database. The database must already include the `vector` extension and the test
+user must be able to create schemas. Each test creates and removes its own
+uniquely named schema; use a dedicated test database, not production.
+The Compose PostgreSQL host port is `55432` to avoid conflicts with a local
+PostgreSQL service on port `5432`.
 
 The mock provider works without AWS credentials or a live Bedrock endpoint.
 The API accepts W3C `traceparent`, sets the request ID on its server span, and
@@ -82,6 +86,48 @@ returns `X-Request-ID`, `X-Trace-ID`, and the continued `traceparent` headers.
 The GitHub Actions workflow runs the test suite and brings up the local Compose
 stack to verify API/database/sample-app readiness, pgvector initialization, and
 stop/restart behavior. It also runs PostgreSQL-backed ingestion and reindex tests.
+Terraform format and configuration validation run in CI without applying AWS
+resources. The optional budget configuration and teardown process are documented
+in `docs/AWS_SPEND_GUARDRAILS.md`; actual spending is tracked in
+`docs/COST_LEDGER.md`. No AWS demo or teardown has been verified by the local
+workflow.
+
+Optional kind and EKS-oriented demo manifests are documented in
+`infra/kubernetes/README.md`. They are not production-ready or authenticated;
+the EKS overlay requires an externally supplied database and image. The
+read-only AWS inventory policy and real-plan prerequisites are documented in
+`docs/AWS_SPEND_GUARDRAILS.md`. Mocked Terraform tests do not verify AWS
+resources or teardown.
+
+## Evaluation
+
+Generate 50 labeled scenarios and run the deterministic mock evaluator:
+
+```powershell
+python -m evaluation.scenarios.generate_scenarios
+python -m evaluation.evaluator
+```
+
+This creates `evaluation_report.json` and `evaluation_report.md`. The API also
+exposes `GET /api/v1/evaluation/report`.
+**Limitation:** the current evaluator derives outcomes from its labels rather than
+running retrieval and synthesis. Its scores are not measured system performance;
+the CI evaluation step only checks that the tooling runs.
+
+## Observability and load testing
+
+The Compose stack provides Prometheus on port `9090` and Grafana on port `3000`.
+Prometheus scrapes `GET /metrics`; Grafana is provisioned with the IncidentLens
+dashboard and Prometheus datasource.
+
+Run the synthetic readiness probe and local load test:
+
+```powershell
+docker compose up --build -d
+python scripts/synthetic-readiness.py
+python scripts/load-test.py
+docker compose down -v
+```
 
 ## Synthetic incident scenarios
 
@@ -124,6 +170,9 @@ does not connect to AWS or emit external telemetry.
 - The Compose database password is development-only. Use a secret manager before
   any real AWS deployment.
 - No AWS resources are required for local startup or tests.
+- AWS resource-region defaults use `eu-north-1`. An existing `AWS_REGION` in
+  your environment or `.env` can override the application and Compose defaults;
+  Terraform uses its separate `aws_region` variable.
 
 ## API endpoints
 
@@ -131,6 +180,8 @@ does not connect to AWS or emit external telemetry.
 - `GET /api/v1/investigations/{investigation_id}` — retrieve its current result
 - `POST /api/v1/evidence/ingest` — ingest selected allowlisted fixture scenarios
 - `POST /api/v1/evidence/reindex` — idempotently reindex all fixture scenarios
+- `POST /api/v1/retrieval/search` — run hybrid evidence retrieval for an investigation request
+- `GET /api/v1/audit/investigations/{investigation_id}` — read an audit record; requires auditor or admin RBAC
 - `GET /api/v1/health/live` — versioned liveness check
 - `GET /api/v1/health/ready` — versioned dependency readiness check
 - `GET /docs` — OpenAPI documentation

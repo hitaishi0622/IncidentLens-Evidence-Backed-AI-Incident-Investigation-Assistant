@@ -1,4 +1,3 @@
-import os
 from uuid import uuid4
 
 import pytest
@@ -9,16 +8,10 @@ from app.ingestion.repository import EvidenceRepository
 from app.ingestion.service import ingest_records, ingest_scenarios
 from sample_app.models import ScenarioID
 
-DATABASE_URL = os.getenv("INTEGRATION_DATABASE_URL")
-pytestmark = pytest.mark.skipif(
-    not DATABASE_URL,
-    reason="PostgreSQL ingestion integration tests require INTEGRATION_DATABASE_URL.",
-)
-
-
 @pytest.fixture
-def repository():
-    admin_engine = create_engine(DATABASE_URL, pool_pre_ping=True)
+def repository(integration_database_url):
+    database_url = integration_database_url
+    admin_engine = create_engine(database_url, pool_pre_ping=True)
     schema_name = f"incidentlens_test_{uuid4().hex}"
     test_engine = None
     schema_created = False
@@ -40,7 +33,7 @@ def repository():
 
         quoted_extension_schema = '"' + extension_schema.replace('"', '""') + '"'
         search_path = f'"{schema_name}", {quoted_extension_schema}'
-        test_engine = create_engine(DATABASE_URL, pool_pre_ping=True)
+        test_engine = create_engine(database_url, pool_pre_ping=True)
 
         @event.listens_for(test_engine, "connect")
         def set_search_path(dbapi_connection, _connection_record):

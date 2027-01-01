@@ -1,0 +1,1 @@
+"""Strict hybrid evidence retrieval."""

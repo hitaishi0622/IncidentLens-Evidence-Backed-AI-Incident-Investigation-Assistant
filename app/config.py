@@ -10,12 +10,15 @@ class Settings(BaseSettings):
     app_env: str = "local"
     database_url: str = "postgresql+psycopg://incidentlens:incidentlens@localhost:5432/incidentlens"
     bedrock_mode: str = "mock"
-    aws_region: str = "us-east-1"
+    aws_region: str = "eu-north-1"
     max_evaluation_scenarios: int = 100
     log_retention_days: int = 7
     max_investigation_window_hours: int = 24
     supported_services: str = "checkout,payments,inventory"
     ingestion_access_scopes: str = "team:checkout"
+    bedrock_model_id: str | None = None
+    synthesis_minimum_chunks: int = 2
+    stale_evidence_hours: int = 24
 
     @property
     def supported_service_names(self) -> frozenset[str]:

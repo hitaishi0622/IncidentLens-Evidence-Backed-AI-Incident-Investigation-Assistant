@@ -7,7 +7,7 @@ services:
       APP_ENV: local
       DATABASE_URL: postgresql+psycopg://incidentlens:incidentlens@postgres:5432/incidentlens
       BEDROCK_MODE: mock
-      AWS_REGION: us-east-1
+      AWS_REGION: ${AWS_REGION:-eu-north-1}
       INGESTION_ACCESS_SCOPES: team:checkout
     depends_on:
       postgres:
@@ -33,7 +33,7 @@ services:
       POSTGRES_USER: incidentlens
       POSTGRES_PASSWORD: incidentlens
     ports:
-      - "5432:5432"
+      - "127.0.0.1:55432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
@@ -49,6 +49,7 @@ services:
       - "9090:9090"
     volumes:
       - ./observability/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./observability/prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
     command:
       - "--config.file=/etc/prometheus/prometheus.yml"
 
@@ -62,6 +63,8 @@ services:
       GF_USERS_ALLOW_SIGN_UP: "false"
     volumes:
       - grafana_data:/var/lib/grafana
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
 
 volumes:
   postgres_data:

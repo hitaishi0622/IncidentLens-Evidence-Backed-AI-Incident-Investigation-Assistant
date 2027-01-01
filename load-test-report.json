@@ -1,0 +1,15 @@
+{
+  "health_latency_seconds": 0.0034314999993512174,
+  "health_status": 200,
+  "mean_seconds": 0.03386409249969802,
+  "p95_seconds": 0.043895200000406476,
+  "p99_seconds": 0.05513590000009572,
+  "requests": 40,
+  "slo_targets": {
+    "p95_below_5_seconds": true,
+    "p99_below_10_seconds": true
+  },
+  "status_counts": {
+    "201": 40
+  }
+}

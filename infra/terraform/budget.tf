@@ -34,8 +34,14 @@ variable "budget_period_end_epoch" {
   }
 }
 
+variable "aws_region" {
+  description = "AWS region for the project's Terraform resources"
+  type        = string
+  default     = "eu-north-1"
+}
+
 provider "aws" {
-  region = "us-east-1"
+  region = var.aws_region
 }
 
 locals {
